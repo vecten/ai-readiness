@@ -23,7 +23,7 @@
 - This broader exploration **does not translate into better task resolution** — it creates overhead without improving outcomes.
 - Agents with context files spend **22% more reasoning tokens** (measured via GPT-5.2's adaptive reasoning), suggesting the extra instructions make tasks subjectively harder for the agent.
 
-### Why context files can hurt
+### Why context files often don't help
 
 1. **Repository overviews are ineffective.** Context files don't help agents find relevant files faster (Figure 4 in the paper). The number of steps before first interaction with a relevant file is the same with or without context files.
 2. **Redundancy with existing docs.** LLM-generated context files largely duplicate what's already in README, docstrings, and config files. When all other documentation is removed, LLM-generated files actually help (+2.7%).
@@ -59,4 +59,4 @@
 
 ### The minimalism test
 
-Before including something in AGENTS.md, ask: **"Would the agent get this wrong without being told?"** If the answer is no — if the information is discoverable from existing files, inferable from the code, or just standard practice — leave it out. Every unnecessary instruction is a tax on agent performance.
+Before including something in AGENTS.md, ask: **"Would the agent get this wrong without being told?"** If the answer is no — if the information is discoverable from existing files, inferable from the code, or just standard practice — leave it out. Every unnecessary instruction is a cost with no clear benefit.

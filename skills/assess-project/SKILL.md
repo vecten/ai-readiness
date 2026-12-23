@@ -74,7 +74,7 @@ Important scoring principles:
 - Score what exists in the repo, not what might exist elsewhere. If docs are "probably in Confluence somewhere", that's a 1, not a 3.
 - An empty or boilerplate file scores lower than no file at all with a clear note in the README about where the info lives.
 - For items about processes (e.g., "AI-generated code goes through human review"), look for evidence in CI configs, PR templates, CODEOWNERS, branch protection rules, or documented policies. If you can't find evidence, score conservatively and note what you looked for.
-- **Quality over quantity for AGENTS.md (items 2.1–2.5):** Research shows verbose context files hurt agent performance. A bloated AGENTS.md that duplicates README content and lists obvious directory structures should score *lower* than a concise one covering only non-discoverable information. See `references/research-findings.md` and the quality note in `references/checklist.md`.
+- **Quality over quantity for AGENTS.md (items 2.1–2.5):** Research shows context files generally don't improve agent success rates, but raise cost by over 20%, so every line should earn its place. A bloated AGENTS.md that duplicates README content and lists obvious directory structures should score *lower* than a concise one covering only non-discoverable information. See `references/research-findings.md` and the quality note in `references/checklist.md`.
 
 ### Step 3: Generate the audit report
 
@@ -185,7 +185,7 @@ After the audit, shift to interactive improvement. The user drives priorities �
 
 ### How to approach improvements
 
-1. **Run a documentation redundancy check first.** Before generating any new files, catalog what already exists: README content, CI configs, linter configs, package manager files, existing docs/. This prevents creating files that duplicate existing information — research shows redundant documentation hurts agent performance more than it helps.
+1. **Run a documentation redundancy check first.** Before generating any new files, catalog what already exists: README content, CI configs, linter configs, package manager files, existing docs/. This prevents creating files that duplicate existing information — duplicates add cost, drift out of date, and give the agent nothing it couldn't already find.
 
 2. **Start with the quick wins from the audit.** Present the top 5 and ask which ones they'd like to tackle first.
 
@@ -202,7 +202,7 @@ After the audit, shift to interactive improvement. The user drives priorities �
 
 #### AGENTS.md (items 2.1–2.5)
 
-This is usually the highest-impact single file — but research shows it must be written carefully. Verbose AGENTS.md files hurt agent performance (see `references/research-findings.md`). The principle is: **include only what the agent cannot discover from existing files.**
+Keep this file short. Research shows context files generally don't improve success rates and add cost (see `references/research-findings.md`), so its value is in telling the agent things it would otherwise get wrong. The principle is: **include only what the agent cannot discover from existing files.**
 
 Before writing AGENTS.md, do a **documentation redundancy check**:
 
@@ -227,7 +227,7 @@ A good AGENTS.md should **not** contain:
 - General best practices the agent already knows ("write clean code", "add tests")
 - Commit message formats (unless truly unusual)
 
-**The minimalism test**: For each line you'd add, ask: "Would the agent get this wrong without being told?" If no — leave it out. Every unnecessary instruction is a tax on agent performance.
+**The minimalism test**: For each line you'd add, ask: "Would the agent get this wrong without being told?" If no — leave it out. Every unnecessary instruction is a cost with no clear benefit.
 
 When building AGENTS.md from the actual codebase, read these files to extract the non-obvious parts:
 - `Makefile` / `justfile` / `taskfile.yml` for project-specific commands

@@ -42,7 +42,7 @@ Every code repository is configured so AI agents can understand, navigate, and c
 > - **Score 5** requires the file to be both *complete on essentials* and *concise* — no redundancy with README, no verbose overviews of things the agent can `ls` or `grep` for itself.
 > - **Score 4** if the file covers the right topics but is overly verbose or duplicates existing docs.
 > - **Score 3** if the file exists and is useful but bloated with unnecessary instructions.
-> - A repo with no AGENTS.md but excellent README + CI + docs may score higher overall than one with a bloated AGENTS.md that hurts agent performance.
+> - A repo with no AGENTS.md but excellent README + CI + docs may score higher overall than one with a bloated AGENTS.md that adds cost without adding information.
 
 ### Task Runner (Makefile / justfile / taskfile)
 
