@@ -1,0 +1,8 @@
+.DS_Store
+*.log
+.env
+.env.*
+
+# Assessment results can hold personal or client data
+AI_AUDIT_REPORT.md
+ai-readiness-*.md

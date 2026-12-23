@@ -1,0 +1,14 @@
+{
+  "name": "vecten-ai-readiness",
+  "description": "AI readiness assessments by Vecten",
+  "owner": {
+    "name": "Vecten"
+  },
+  "plugins": [
+    {
+      "name": "ai-readiness",
+      "source": "./",
+      "description": "Assess and improve AI readiness at three levels: a project, an organization, and yourself"
+    }
+  ]
+}
