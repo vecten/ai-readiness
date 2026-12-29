@@ -61,6 +61,15 @@ Read every file you cite, at the assessed ref (`git show <ref>:<path>`), before 
 
 Also judge deterministic results the matcher got wrong, both directions: an equivalent tool the patterns do not know (a `pass` naming the file), a match that only appears in tests or docs (a `fail`), or a criterion that cannot apply (`not_applicable`, e.g. product analytics for a library, tracing for a template repo). Use `not_applicable` only when no version of the repo would need it.
 
+The scanner never passes the AI security criteria on its own. Judge them like this, and never copy a credential into a rationale or the report:
+
+| Criterion | Passes when | Not applicable when |
+|---|---|---|
+| `agent_permissions` | Committed settings for every coding agent the repo is set up for deny reading secrets, limit writes to the workspace, and ask before destructive or outward-facing actions | Never: with no agent settings, it fails |
+| `agent_credentials` | Agent settings, MCP configuration and instructions refer to secrets through the environment or a secret manager, and local secret files are ignored by git | The repo has no agent files at all |
+| `prompt_injection` | Text from users, documents or tools can't change the instructions, the model's tools are limited and checked in code, and tests try an injection | The app makes no model calls |
+| `ai_threat_model` | A threat model names the agents and AI features in use, what they can reach, the main risks and controls, an owner, and a review in the last 12 months | Never |
+
 Write `<tmp>/judgements.json`:
 
 ```json

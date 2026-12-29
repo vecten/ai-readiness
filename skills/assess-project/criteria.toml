@@ -19,7 +19,7 @@
 # Bump `version` whenever a criterion is added, removed or its pass condition changes, so
 # reports stay comparable.
 
-version = "2026.12.5"
+version = "2026.12.6"
 
 # ---------------------------------------------------------------- Level 1: Functional
 
@@ -489,6 +489,37 @@ contains = 'release-please|semantic-release|goreleaser|changesets|gh-action-pypi
 [[criteria.files]]
 globs = [".releaserc*", "release-please-config.json", ".goreleaser.y*ml", ".changeset/config.json"]
 
+[[criteria]]
+id = "agent_permissions"
+title = "Coding agents run with least privilege"
+pillar = "security"
+level = 3
+scope = "repository"
+needs_judgement = true
+remediation = "Commit agent settings that deny reading secrets, limit writes to the workspace, and ask before destructive or outward-facing actions."
+fixers = ["fix-agent-security"]
+fix_mode = "interactive"
+[[criteria.files]]
+globs = [".claude/settings.json", ".codex/config.toml", ".cursor/cli.json", ".gemini/settings.json", "opencode.json"]
+contains = 'permission|sandbox|approval|allowed|exclude'
+ignore_case = true
+
+[[criteria]]
+id = "agent_credentials"
+title = "No credentials in files agents read"
+pillar = "security"
+level = 3
+scope = "repository"
+needs_judgement = true
+remediation = "Replace credentials in agent settings, MCP configuration and instructions with environment or secret-manager references, and rotate any that were committed."
+fixers = ["fix-agent-security"]
+fix_mode = "interactive"
+[[criteria.files]]
+globs = [".mcp.json", ".cursor/mcp.json", ".vscode/mcp.json", ".gemini/settings.json", ".claude/settings.json", ".codex/config.toml", "opencode.json"]
+[[criteria.forbid]]
+globs = [".mcp.json", ".cursor/**", ".vscode/mcp.json", ".gemini/**", ".claude/**", ".codex/**", ".agents/**", "opencode.json", "**/AGENTS.md", "**/CLAUDE.md", "GEMINI.md", ".github/copilot-instructions.md"]
+contains = 'sk-ant-[A-Za-z0-9_-]{20,}|sk-proj-[A-Za-z0-9_-]{20,}|gh[pousr]_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{20,}|glpat-[A-Za-z0-9_-]{20}|xox[abprs]-[A-Za-z0-9-]{10,}|AKIA[A-Z0-9]{16}'
+
 # ---------------------------------------------------------------- Level 4: Optimized
 
 [[criteria]]
@@ -567,6 +598,37 @@ fix_mode = "guidance"
 globs = ["**/*.py", "**/*.ts", "**/*.tsx", "**/*.js", "**/*.go", "pyproject.toml", "package.json"]
 contains = 'posthog|@segment/|analytics-python|amplitude|mixpanel|heap-api|heapanalytics|rudderstack|plausible|snowplow'
 exclude = ["**/tests/**", "**/test/**", "**/__tests__/**", "**/test_*.py", "**/*_test.py", "**/*_test.go", "**/*.test.*", "**/*.spec.*", "**/fixtures/**", "**/testdata/**"]
+
+[[criteria]]
+id = "prompt_injection"
+title = "Untrusted text can't steer the app's model calls"
+pillar = "security"
+level = 4
+scope = "application"
+needs_judgement = true
+remediation = "Keep untrusted text out of instructions, limit and check what the model's tools can do, and test with injection attempts."
+fixers = ["fix-agent-security"]
+fix_mode = "interactive"
+[[criteria.files]]
+globs = ["**/*.py", "**/*.ts", "**/*.tsx", "**/*.js", "**/*.go", "**/*.rs", "**/*.java", "**/*.kt", "**/*.rb", "**/*.cs", "**/*.php"]
+contains = 'anthropic|openai|litellm|langchain|llama_index|google.genai|generativeai|bedrock-runtime|mistralai|@ai-sdk|@mastra'
+ignore_case = true
+exclude = ["**/tests/**", "**/test/**", "**/__tests__/**", "**/test_*.py", "**/*_test.py", "**/*_test.go", "**/*.test.*", "**/*.spec.*", "**/fixtures/**", "**/testdata/**"]
+
+[[criteria]]
+id = "ai_threat_model"
+title = "Threat model covers AI agents and AI features"
+pillar = "security"
+level = 4
+scope = "repository"
+needs_judgement = true
+remediation = "Write a short threat model for the coding agents and AI features in use, with an owner and a review date."
+fixers = ["fix-agent-security"]
+fix_mode = "guidance"
+[[criteria.files]]
+globs = ["SECURITY.md", "docs/**/*.md", "security/**/*.md", "**/threat-model*.md", "**/threat_model*.md", "**/THREAT_MODEL*.md"]
+contains = 'threat model|prompt injection|risk assessment'
+ignore_case = true
 
 # ---------------------------------------------------------------- Level 5: Autonomous
 
