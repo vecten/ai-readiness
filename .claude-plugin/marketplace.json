@@ -8,7 +8,7 @@
     {
       "name": "ai-readiness",
       "source": "./",
-      "description": "Assess and improve AI readiness at three levels: a project, an organization, and yourself"
+      "description": "Assess AI readiness for a project, an organization, and yourself, and fix a project's gaps"
     }
   ]
 }
