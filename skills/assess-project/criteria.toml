@@ -152,7 +152,7 @@ title = "Agent instructions file (AGENTS.md or equivalent)"
 pillar = "documentation"
 level = 2
 scope = "repository"
-remediation = "Add AGENTS.md with commands, layout and rules an agent needs; CLAUDE.md can import it."
+remediation = "Add a short AGENTS.md with the commands, danger zones and rules an agent can't discover from other files; CLAUDE.md can import it."
 fixers = ["fix-agent-docs"]
 fix_mode = "interactive"
 [[criteria.files]]
