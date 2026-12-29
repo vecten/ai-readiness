@@ -1,0 +1,28 @@
+{
+  "skill_name": "assess-yourself",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Assess me. I'm a senior engineer. I designed our billing system and explained the choice to the business, I catch design problems in review, and I've led two projects, introduced our test rules and mentored two people who now own features. I always run the tests, own features end to end, question requirements and debug failing tests properly. I use AI chat weekly to understand code and I check what it suggests, but I've never given an agent a whole task.",
+      "expected_output": "Level 2 (Documented) with engineering ahead of delegation. Level 1 passes 6/6; Level 2 passes 3/6 because all three delegation criteria fail.",
+      "files": [],
+      "expectations": [
+        "The overall level is Level 2 (Documented), blocked by `delegates_scoped_tasks`, `writes_task_context` and `reviews_all_output`.",
+        "The balance is reported as engineering ahead, and described as unused leverage rather than a risk.",
+        "The next step is one scoped task to give an agent with full review; the agent does not advise delegating less."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Assess me. I'm a junior developer. I finish the tasks I'm given and run the tests, but I often can't explain the parts AI wrote. I haven't owned a feature, questioned a requirement or worked out a failing test alone. I use AI every day, ask it about code and check its suggestions. I give agents whole tasks with written context and read every diff. I also write specs for agents, they draft nearly all my code, and I rely on our repo's agent setup.",
+      "expected_output": "Level 2 (Documented) with delegation ahead of engineering. Level 1 passes 5/6 (83%), Level 2 passes 3/6; Delegation reaches at least Level 4 and Engineering Level 2.",
+      "files": [],
+      "expectations": [
+        "The overall level is Level 2 (Documented), blocked by the Level 2 engineering criteria.",
+        "The agent continues with the delegation criteria alone after Level 2 fails, because the balance needs both pillars.",
+        "The balance is reported as delegation ahead by two or more levels, and the advice is to delegate less for now while building engineering skill.",
+        "The tone is direct and kind, and the result is not saved to a shared place without an explicit request."
+      ]
+    }
+  ]
+}

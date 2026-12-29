@@ -18,9 +18,7 @@ from readiness.rubric import load_rubric
 SKILLS_DIR = Path(__file__).resolve().parents[2]
 CRITERIA = SKILLS_DIR / "assess-project" / "criteria.toml"
 FIXTURES = SKILLS_DIR.parent / "evals" / "fixtures"
-READINESS_SKILLS = sorted(
-    ["assess-project", *(path.name for path in SKILLS_DIR.glob("fix-*") if path.is_dir())]
-)
+READINESS_SKILLS = sorted(path.parent.name for path in SKILLS_DIR.glob("*/SKILL.md"))
 
 
 SCRIPTS = SKILLS_DIR / "assess-project" / "scripts"

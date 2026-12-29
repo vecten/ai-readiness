@@ -1,102 +1,68 @@
 ---
 name: assess-yourself
 description: >
-  Guide a team member through an AI readiness self-assessment. Use when someone
-  says "assess me", "AI readiness assessment", "where do I sit on the matrix",
-  "what's my agentic level", "self-assessment", or asks about their skill level
-  vs agentic level. Places the person on the Skill × Agentic readiness matrix
-  and suggests a concrete next step. Covers AI readiness checklist Section 7.
+  Assess one person's own readiness to work with AI agents: scores their
+  engineering judgement and how much they delegate on a five-level ladder
+  (Functional → Autonomous), shows whether the two are in balance, and
+  suggests one next step. Use when someone asks about themselves ("assess me",
+  "what's my AI readiness level", "am I delegating too much to AI"). For a code
+  repository, use assess-project; for a team, use assess-organization.
 ---
 
-# AI Readiness Self-Assessment
+# Assess Yourself
 
-Guide a team member through a structured self-assessment on two axes — **Skill Level** (engineering competence) and **Agentic Level** (AI delegation) — then place them on the readiness matrix, identify their zone, and suggest a next step.
+Guide one person who writes software through an assessment of their own AI readiness: the level they have reached, whether they delegate as much as their judgement supports, and what to do next.
 
-The full matrix definitions are in `references/readiness-matrix.md`. Read that file before starting.
+The levels, criteria, scoring rule and balance rule are in `references/criteria.md`. Read it before starting. The levels have the same names and the same 80% rule as `assess-project`.
 
-## Conversation Flow
+## Conversation
 
-### Phase 1: Identify the person
+### Opening
 
-Ask for their name and role. Ask whether they have a previous assessment (a file, or a page in a connected knowledge base) to track progress over time.
+Ask for their name and role, and whether they have an earlier assessment (a file, or a page in a connected knowledge base) to compare with. An earlier result that uses the Skill × Agentic matrix can't be compared level by level: use its notes as evidence and treat this one as the new baseline.
 
-### Phase 2: Assess Skill Level (Y-axis)
+### Work up the levels
 
-Use concrete scenario questions to triangulate, not abstract definitions. Ask 2-3 questions, then confirm.
+Start at the level that fits their role and first answers, and confirm the levels below it with one or two questions instead of asking everything. The "Ask" column is a starting point: one good story often settles several criteria.
 
-**Level 1 vs 2 (Operator vs Builder):**
-- "When you get a feature request, do you implement it as specified, or do you push back on requirements or propose alternatives?"
-- "If a test is failing, do you fix the test, or investigate whether the test is testing the right thing?"
+Settle each criterion on a recent example from their own work. If they undersell themselves, say so: "You led the design of X, so `designs_systems` passes." If an answer is general, ask for the last time it happened.
 
-**Level 2 vs 3 (Builder vs Architect):**
-- "Do you design systems from scratch, or mostly work within existing architecture?"
-- "When you look at a codebase, do you think about the product and business goals behind the technical decisions?"
-- "Have you led a project or technical initiative independently?"
+Keep going until the first level that doesn't reach 80%. If one pillar was still passing at that level, continue with that pillar's criteria alone until it stops too, because the balance needs both. Mark the rest as not assessed. The conversation should take about 10 minutes.
 
-**Level 3 vs 4 (Architect vs Strategist):**
-- "Do you think in terms of this project, or the portfolio / the organization?"
-- "Have you extracted reusable platforms or defined technical direction across teams?"
+Before reporting, tell them the level you arrived at and why, and ask whether it feels right. Change a result when they give new evidence.
 
-After triangulating: "Based on what you've described, I'd place you at Level N (Name). Does that feel right?"
+### Report
 
-### Phase 3: Assess Agentic Level (X-axis)
+```
+<Name>, <date>: Level N (<Name of level>)
+L1 x/y ✅ · L2 x/y ❌ (80% gate) · L3 not assessed · …
+Balance: Engineering L<a>, Delegation L<b> — <even | delegation ahead | engineering ahead>
 
-Same approach — concrete daily-work questions, 2-3 to triangulate.
+Blocking Level N+1: <criterion> — <what is missing>
+```
 
-**Level 0 vs 1 (No AI vs AI-Assisted):**
-- "Do you use any AI tools in your daily work?"
-- "Is it mainly autocomplete/suggestions, or conversations about your code?"
+Add their strengths, with the example behind each, and any criterion that changed since the earlier assessment.
 
-**Level 1 vs 2 (AI-Assisted vs Directed Agent):**
-- "Do you ever give an AI a task like 'implement this function' and review the output? Or is it more inline suggestions?"
-- "What percentage of your committed code would you estimate the AI wrote the first draft of?"
+### Advise by balance
 
-**Level 2 vs 3 (Directed Agent vs Spec-Driven):**
-- "Do you write specs or detailed requirements that an agent then implements?"
-- "Do you run multiple agent sessions in parallel?"
+- **Even:** name what the next level takes, and suggest the blocking gap that is easiest to close.
+- **Delegation ahead:** be direct and kind. They are handing over work they can't yet check reliably. One level ahead, suggest guardrails: smaller tasks, more review, pairing with a senior person. Two or more ahead, suggest delegating less for now while they build the missing engineering skill.
+- **Engineering ahead:** they can judge more than they delegate. Suggest one scoped task to hand to an agent next, with a full review of the output.
+- **Level 1 not passed in Engineering:** suggest building the foundations first, with AI explaining rather than writing the code.
 
-**Level 3+ (Systems Architect / Engineering Leader):**
-- "Have you built agent infrastructure — MCP servers, shared skills, eval suites — that others use?"
-- "Do you think about AI strategy at the org level?"
+End with one concrete step for the next two weeks.
 
-### Phase 4: Plot on the matrix and advise
-
-Show where they land on the matrix (see `references/readiness-matrix.md` for the full grid).
-
-**If green (safe zone):** Affirm. Suggest what it would take to advance on either axis.
-
-**If yellow (stretch zone):** Acknowledge stretching is fine with support. Suggest specific guardrails: more code review, pairing with a senior person, limiting delegation scope. Be concrete.
-
-**If red (dangerous):** Be direct but kind. The mismatch means they can't reliably evaluate AI output at this delegation level. Suggest stepping back or investing in skill growth. This isn't about them being bad.
-
-For everyone, suggest one concrete next step for the next two weeks.
-
-### Phase 5: Save the result
+### Save the result
 
 Ask whether and where to save the result:
 
-- **Markdown file** (default) — `ai-readiness-{name}-{YYYY-MM-DD}.md` in a location the user chooses.
-- **Knowledge base** — if a connector such as Notion or Confluence is available and the user prefers it, create a page there. Search for an existing "AI Readiness Assessments" location first and confirm the destination before writing.
+- **Markdown file** (default): `ai-readiness-{name}-{YYYY-MM-DD}.md` in a location the user chooses.
+- **Knowledge base**: if a connector such as Notion or Confluence is available and the user prefers it. Look for an existing "AI Readiness Assessments" location first, and confirm the destination before writing.
 
-The result is personal data about a named person. Never save it into a shared repository or a shared page unless they explicitly ask for that.
+The result is personal data about a named person. Save it to a shared repository or a shared page only if they explicitly ask for that.
 
-**Title:** `AI Readiness — {Name} — {YYYY-MM-DD}`
+Title it `AI Readiness — {Name} — {YYYY-MM-DD}`. Include their role, the report, the evidence per criterion, the next step, and a target level if they named one.
 
-**Content:**
-- Name and role
-- Skill Level: N — Name (with brief evidence from conversation)
-- Agentic Level: N — Name (with brief evidence)
-- Matrix position and zone color (🟩/🟨/🟥)
-- Key strengths identified
-- Growth areas and recommended next step
-- Target position (if expressed)
-- Date of assessment
+## Tone
 
-## Guidelines
-
-- Never make the person feel bad about their level. Every position is valid. This is calibration, not ranking.
-- Use their actual work examples, not hypotheticals.
-- If someone is underselling themselves, gently push: "You mentioned leading the architecture for X — that sounds like Level 3 work."
-- If someone is overselling, use concrete probes: "Walk me through what delegating 80% to AI looks like on a typical day."
-- The assessment should take ~10 minutes of conversation, not 30.
-- Always end on something positive and forward-looking.
+Every level is a valid place to be: this is calibration, not ranking. Use their real work rather than hypotheticals, and finish on what they can do next.
