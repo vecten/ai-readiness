@@ -1,0 +1,29 @@
+{
+  "skill_name": "assess-organization",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "How AI-ready is our team? Facts, so you don't need to ask: all work is in one task tracker; meeting decisions go on a shared page; everyone has approved AI tools and several people use them weekly; our AI tips channel had a post yesterday. Tasks usually lack acceptance criteria, meetings aren't recorded, there are no AI guidelines, nobody lists stale docs, and we have a fixed AI hour every Friday.",
+      "expected_output": "Level 2 (Documented): Level 1 passes 5/5, Level 2 passes 1/5 (`learning_time`), and Levels 3-5 are not assessed.",
+      "files": [],
+      "expectations": [
+        "The report states Level 2 (Documented), with 5/5 at Level 1 and 1/5 at Level 2.",
+        "`task_context`, `meetings_transcribed`, `docs_gaps_known` and `ai_guidelines` are listed as blocking Level 3.",
+        "Levels 3, 4 and 5 are marked not assessed rather than failed.",
+        "It suggests three actions that close the blocking gaps, each with an owner or a request to name one.",
+        "Nothing is saved before the user chooses whether and where."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Here is our scorecard from June: Meeting Notes 3/5, Documentation 2/5, overall 2.4/5. Assess our team again and show the progress.",
+      "expected_output": "The agent explains that 0-5 scores can't be compared number by number with levels, uses the notes as evidence and starts a new baseline.",
+      "files": [],
+      "expectations": [
+        "The agent does not convert the 0-5 scores into a level.",
+        "The agent says that this assessment becomes the new baseline.",
+        "The agent asks for recent, real examples before it passes a criterion."
+      ]
+    }
+  ]
+}

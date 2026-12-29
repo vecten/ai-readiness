@@ -1,18 +1,18 @@
 # AI Readiness
 
-Agent skills that assess how ready you are to work with AI agents, at three levels: a project, an organization, and yourself. Each one ends with concrete next steps, not just a score. For projects, a set of `fix-*` skills then closes the gaps.
+Agent skills that assess how ready you are to work with AI agents, at three levels: a project, an organization, and yourself. Each one places you on the same five-level scale and shows what blocks the next level. For projects, a set of `fix-*` skills then closes the gaps.
 
-## The project scale
+## The scale
 
-| Level | Name | Project |
-|-------|------|---------|
-| 1 | Functional | It builds, and has tests and linting |
-| 2 | Documented | Agents can find the setup, commands and rules |
-| 3 | Standardized | Security, observability and releases are in place |
-| 4 | Optimized | Feedback is fast and measured |
-| 5 | Autonomous | Agents work in the repository's own loop |
+| Level | Name | Project | Organization | Yourself |
+|-------|------|---------|--------------|----------|
+| 1 | Functional | It builds, and has tests and linting | Work is written down, and people have started using AI | You deliver defined work with AI as a helper |
+| 2 | Documented | Agents can find the setup, commands and rules | The way of working is written down | You own features and give agents scoped tasks |
+| 3 | Standardized | Security, observability and releases are in place | AI is the team's normal way of working | You design systems and write specs agents implement |
+| 4 | Optimized | Feedback is fast and measured | Coordination is automated and measured | You raise the quality of other people's and agents' work |
+| 5 | Autonomous | Agents work in the repository's own loop | Agents keep information current; people approve | You set direction for teams and for agents that run on their own |
 
-Every repository starts at Level 1. Passing 80% of a level's criteria unlocks the next. The level names, the 80% rule and the project pillars are modelled on [Factory's Agent Readiness](https://docs.factory.com/agent-readiness/overview). The criteria are our own, so a result here is not a Factory score.
+Everyone starts at Level 1. Passing 80% of a level's criteria unlocks the next. The level names, the 80% rule and the project pillars are modelled on [Factory's Agent Readiness](https://docs.factory.com/agent-readiness/overview). The criteria are our own, so a result here is not a Factory score.
 
 ## Skills
 
@@ -21,8 +21,8 @@ Every repository starts at Level 1. Passing 80% of a level's criteria unlocks th
 | Skill | Assesses | Who it's for | Result |
 |-------|----------|--------------|--------|
 | `assess-project` | A code repository, against criteria in nine pillars | Engineers | Level, evidence per criterion, and comparison with an earlier report |
-| `assess-organization` | A team's project management, culture, and learning practices | Team leads, managers | Scorecard (0–5) with quick wins |
-| `assess-yourself` | Your engineering skill and how much you delegate to agents | Anyone writing software | Position on a Skill × Agentic matrix, with one next step |
+| `assess-organization` | A team's project management, culture, and learning practices | Team leads, managers | Level, blocking gaps and three actions |
+| `assess-yourself` | Your engineering judgement and how much you delegate to agents | Anyone writing software | Level, whether the two are in balance, and one next step |
 
 ### Fix a project's gaps
 
@@ -67,12 +67,14 @@ Ask in plain language:
 > How AI-ready is this repo?
 > Fix the readiness gaps
 > Assess our team's AI readiness
-> Where do I sit on the AI readiness matrix?
+> What's my AI readiness level?
 ```
 
 ## How the three fit together
 
-`assess-project` places a repository on the five levels above. `assess-organization` scores its checklist 0–5. `assess-yourself` uses a matrix, because how much you can safely delegate depends on how well you can judge the output. Compare a result with its own earlier results rather than across skills.
+The level names and the 80% rule are the same everywhere, but the criteria are different, so compare a result with its own earlier results rather than across skills.
+
+The personal assessment adds a balance check. How much you can safely delegate depends on how well you can judge the output, so it scores the two separately and tells you when one runs ahead of the other.
 
 Teams can add, change or disable project criteria in a `.readiness/criteria.toml` file; see `references/readiness-extension-example.toml`.
 
