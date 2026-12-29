@@ -241,9 +241,7 @@ def _codeowners(request: ScaffoldRequest) -> tuple[GeneratedFile, ...]:
 
 def _agents_md(request: ScaffoldRequest) -> tuple[GeneratedFile, ...]:
     paths = request.files.paths()
-    return agents_md(
-        detect_stack(paths), find_task_commands(request.files), _top_level_directories(paths)
-    )
+    return agents_md(detect_stack(paths), find_task_commands(request.files))
 
 
 GENERATOR_STRATEGIES: Mapping[Generator, Callable[[ScaffoldRequest], tuple[GeneratedFile, ...]]] = {

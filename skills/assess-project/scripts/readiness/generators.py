@@ -377,7 +377,6 @@ def codeowners(
 def agents_md(
     stack: Sequence[StackComponent],
     commands: Sequence[TaskCommand],
-    top_level_directories: Sequence[str],
 ) -> tuple[GeneratedFile, ...]:
     directories_by_tool: dict[str, list[str]] = {}
     for component in stack:
@@ -393,9 +392,6 @@ def agents_md(
         f"- `{command.command}`" + (f": {command.description}" if command.description else "")
         for command in commands
     ] or ["<!-- fill: how to set up, test, lint and run; add a task runner if there is none -->"]
-    layout_lines = [
-        f"- `{directory}/`: <!-- fill: what lives here -->" for directory in top_level_directories
-    ]
     content = "\n".join(
         [
             "# AGENTS.md",
@@ -410,9 +406,9 @@ def agents_md(
             "",
             *command_lines,
             "",
-            "## Layout",
+            "## Danger zones",
             "",
-            *layout_lines,
+            "<!-- fill: fragile, legacy or off-limits code, and why; delete if there is none -->",
             "",
             "## Rules",
             "",

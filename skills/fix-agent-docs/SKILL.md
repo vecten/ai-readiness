@@ -17,7 +17,7 @@ Docs that let an agent orient itself without asking: what the repo is, how to wo
 | Criterion | Mode | Fix |
 |---|---|---|
 | `readme` | interactive | README: purpose, status, quick start (from the task runner), links to docs |
-| `agents_md` | interactive | `fix_readiness.py scaffold agents-md` drafts stack, commands and layout; you fill every `<!-- fill: -->` marker with the user |
+| `agents_md` | interactive | `fix_readiness.py scaffold agents-md` drafts stack and commands; you fill every `<!-- fill: -->` marker with the user |
 | `contributing_guide` | interactive | CONTRIBUTING.md: branching, commit style, review, how to run checks, release flow |
 | `architecture_docs` | interactive | `docs/architecture.md` (components, data flow, boundaries) and `docs/adr/` with a first ADR recording a decision the team already made |
 | `build_documented` | automated | Secondary to `fix-build-setup`: add the setup and build commands to the README |
@@ -36,7 +36,7 @@ Done when: each doc has a draft with every fact sourced from a file you read.
 
 ### Step 2 — Fill with the team
 
-Ask the decisions above, one at a time. Replace every `<!-- fill: -->` marker. Keep AGENTS.md short: commands, layout, rules; link out for detail. If CLAUDE.md exists, make it import AGENTS.md (`@AGENTS.md`) instead of duplicating it.
+Ask the decisions above, one at a time. Replace every `<!-- fill: -->` marker. Keep AGENTS.md short: include only what an agent would get wrong without being told, such as exact commands, required tools, danger zones and rules. Leave out directory listings, module descriptions and anything the README or linter config already says; they raise cost without improving results (`references/agents-md-research.md`, this plugin). If CLAUDE.md exists, make it import AGENTS.md (`@AGENTS.md`) instead of duplicating it.
 
 Done when: `grep -r "<!-- fill" .` finds nothing in the files you wrote.
 

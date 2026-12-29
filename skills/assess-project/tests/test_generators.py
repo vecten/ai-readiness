@@ -192,18 +192,23 @@ def test_codeowners_rejects_an_owner_without_an_at_sign() -> None:
         codeowners(Platform.GITHUB, ("acme",), {})
 
 
-def test_agents_md_lists_commands_layout_and_marks_what_a_person_fills() -> None:
+def test_agents_md_lists_stack_and_commands_and_marks_what_a_person_fills() -> None:
     commands = (
         TaskCommand("make test", "Run the tests"),
         TaskCommand("pnpm --dir web run build", ""),
     )
-    [file] = agents_md(STACK, commands, ("services", "web", "jobs"))
+    [file] = agents_md(STACK, commands)
     assert file.path == "AGENTS.md"
     assert "- `make test`: Run the tests" in file.content
     assert "- `pnpm --dir web run build`" in file.content
-    assert "`services/`" in file.content
     assert "python (uv)" in file.content
     assert "<!-- fill:" in file.content
+
+
+def test_agents_md_leaves_out_the_directory_layout_agents_can_list_themselves() -> None:
+    [file] = agents_md(STACK, ())
+    assert "## Layout" not in file.content
+    assert "## Danger zones" in file.content
 
 
 WORKSPACE = (
