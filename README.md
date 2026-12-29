@@ -38,6 +38,7 @@ Every repository starts at Level 1. Passing 80% of a level's criteria unlocks th
 | `fix-ci-pipeline` | Pull request checks, fast feedback, automated releases |
 | `fix-repo-governance` | Branch rules, CODEOWNERS, templates, labels |
 | `fix-supply-chain-security` | Secret, dependency and static security scanning, dependency updates |
+| `fix-agent-security` | Agent permissions and credentials, prompt injection, AI threat model |
 | `fix-observability` | Structured logging, tracing, metrics, error tracking |
 | `fix-product-experimentation` | Product analytics and feature flags |
 | `fix-agent-automation` | Skills for recurring work, agents in CI, feedback loops |

@@ -117,6 +117,12 @@ def test_go_cli_fixture_starts_where_its_evals_say() -> None:
     assert outcomes["readme"]["."] == "pass"
 
 
+def test_ai_service_fixture_starts_where_its_evals_say() -> None:
+    outcomes = assess_fixture("ai-service").outcomes
+    ai_security = ("agent_permissions", "agent_credentials", "prompt_injection", "ai_threat_model")
+    assert {outcomes[criterion]["."] for criterion in ai_security} == {"needs_review"}
+
+
 def test_every_option_an_eval_names_exists_in_the_scripts() -> None:
     known: set[str] = set()
     for script, *subcommand in COMMAND_LINES:
